@@ -1,0 +1,362 @@
+{
+  "total_pages": 220,
+  "entries": [
+    {
+      "name": "Einführung",
+      "page": 7,
+      "category": true
+    },
+    {
+      "name": "Die neue traditionelle Ernährung",
+      "page": 9
+    },
+    {
+      "name": "Keine Zeit zum Kochen",
+      "page": 12
+    },
+    {
+      "name": "Wie fange ich an?",
+      "page": 14
+    },
+    {
+      "name": "Einkaufen im Frühjahr",
+      "page": 20
+    },
+    {
+      "name": "Getreide und Backtipps",
+      "page": 26,
+      "category": true
+    },
+    {
+      "name": "Eine ausgeglichene Sicht auf Antinährstoffe",
+      "page": 27
+    },
+    {
+      "name": "Mahlen und Quetschen",
+      "page": 32
+    },
+    {
+      "name": "Getreidekunde",
+      "page": 35
+    },
+    {
+      "name": "Lagerung und Plagegeister",
+      "page": 43
+    },
+    {
+      "name": "Gut Ding braucht Weile",
+      "page": 45
+    },
+    {
+      "name": "Backergebnisse optimieren",
+      "page": 47
+    },
+    {
+      "name": "Brotfehler",
+      "page": 49
+    },
+    {
+      "name": "Brote und Brötchen",
+      "page": 55,
+      "category": true
+    },
+    {
+      "name": "Toastbrot",
+      "page": 56
+    },
+    {
+      "name": "Vollwertiges Weißbrot",
+      "page": 58
+    },
+    {
+      "name": "Hafer-Dinkel-Brot",
+      "page": 61
+    },
+    {
+      "name": "Buchweizen-Hirse-Brot",
+      "page": 64
+    },
+    {
+      "name": "Kefir-Brötchen",
+      "page": 66
+    },
+    {
+      "name": "Knäckebrot",
+      "page": 69
+    },
+    {
+      "name": "Vollwertige Bagels",
+      "page": 71
+    },
+    {
+      "name": "Partybrötchen",
+      "page": 73
+    },
+    {
+      "name": "Backmalz",
+      "page": 74
+    },
+    {
+      "name": "Milchprodukte",
+      "page": 75,
+      "category": true
+    },
+    {
+      "name": "Griechischer Joghurt",
+      "page": 84
+    },
+    {
+      "name": "Crème Fraîche",
+      "page": 86
+    },
+    {
+      "name": "Schwedenmilch",
+      "page": 88
+    },
+    {
+      "name": "Schafmilch-Kefir",
+      "page": 90
+    },
+    {
+      "name": "Dickmilch",
+      "page": 92
+    },
+    {
+      "name": "Rohmilch-Frischkäse",
+      "page": 95
+    },
+    {
+      "name": "Molke",
+      "page": 97
+    },
+    {
+      "name": "Alltagsfrühstück",
+      "page": 99,
+      "category": true
+    },
+    {
+      "name": "Eierchino",
+      "page": 107
+    },
+    {
+      "name": "Çilbir",
+      "page": 108
+    },
+    {
+      "name": "Erdbeer-Joghurt",
+      "page": 110
+    },
+    {
+      "name": "Brühen",
+      "page": 111
+    },
+    {
+      "name": "Eierkuchen",
+      "page": 112
+    },
+    {
+      "name": "Deftige Arme Ritter",
+      "page": 113
+    },
+    {
+      "name": "7-Kräuter-Suppe",
+      "page": 114
+    },
+    {
+      "name": "Bärlauch-Eier-Pfanne",
+      "page": 115
+    },
+    {
+      "name": "Hafer-Porridge",
+      "page": 116
+    },
+    {
+      "name": "Erdbeer-Molke-Lassi",
+      "page": 118
+    },
+    {
+      "name": "Allerlei Fermente mit Spiegeleiern",
+      "page": 119
+    },
+    {
+      "name": "Buchweizensuppe",
+      "page": 120
+    },
+    {
+      "name": "Bratapfel-Omelett",
+      "page": 122
+    },
+    {
+      "name": "Salami-Omelett",
+      "page": 123
+    },
+    {
+      "name": "Sonntagsfrühstück",
+      "page": 124,
+      "category": true
+    },
+    {
+      "name": "Crunchy Granola",
+      "page": 125
+    },
+    {
+      "name": "Zimtschnecken",
+      "page": 127
+    },
+    {
+      "name": "Bärlauch-Waffeln",
+      "page": 131
+    },
+    {
+      "name": "Karottenkuchen",
+      "page": 133
+    },
+    {
+      "name": "Buchweizen-Pancakes",
+      "page": 135
+    },
+    {
+      "name": "Grießbrei",
+      "page": 137
+    },
+    {
+      "name": "Frischkornmüsli",
+      "page": 139
+    },
+    {
+      "name": "Brotzeit",
+      "page": 141,
+      "category": true
+    },
+    {
+      "name": "Herz-Paté",
+      "page": 146
+    },
+    {
+      "name": "Erdbeer-Carpaccio",
+      "page": 148
+    },
+    {
+      "name": "Mett-Brötchen",
+      "page": 149
+    },
+    {
+      "name": "Herz-Aufschnitt",
+      "page": 150
+    },
+    {
+      "name": "Hühner-Sülze",
+      "page": 152
+    },
+    {
+      "name": "Grüner Spargelsalat",
+      "page": 154
+    },
+    {
+      "name": "Spargelcremesuppe",
+      "page": 156
+    },
+    {
+      "name": "Spargel-Eiersalat",
+      "page": 157
+    },
+    {
+      "name": "Erbsenaufstrich mit Brotchips",
+      "page": 158
+    },
+    {
+      "name": "Bayerischer Obazda",
+      "page": 160
+    },
+    {
+      "name": "Dorsch-Leberwurst",
+      "page": 161
+    },
+    {
+      "name": "Fermentierte Zuckerschoten",
+      "page": 162
+    },
+    {
+      "name": "Fermentierte Karottenlocken",
+      "page": 164
+    },
+    {
+      "name": "Brotdosen To Go",
+      "page": 166,
+      "category": true
+    },
+    {
+      "name": "Ideen für Groß und Klein",
+      "page": 167
+    },
+    {
+      "name": "Frühlingssuppe To Go",
+      "page": 169
+    },
+    {
+      "name": "Hackbällchen mit Ketchup",
+      "page": 170
+    },
+    {
+      "name": "Sandwich",
+      "page": 171
+    },
+    {
+      "name": "Eierpfannkuchen-Röllchen",
+      "page": 172
+    },
+    {
+      "name": "Feta-Brötchen",
+      "page": 173
+    },
+    {
+      "name": "Bircher-Müsli",
+      "page": 174
+    },
+    {
+      "name": "Haferkekse",
+      "page": 175
+    },
+    {
+      "name": "Müsliriegel",
+      "page": 177
+    },
+    {
+      "name": "Frühjahrsputz – Lebensmittel zum Entgiften",
+      "page": 179,
+      "category": true
+    },
+    {
+      "name": "Rohe Eier",
+      "page": 186
+    },
+    {
+      "name": "GAPS-Shake",
+      "page": 187
+    },
+    {
+      "name": "Wildkräuter",
+      "page": 192
+    },
+    {
+      "name": "Bärlauch-Paste",
+      "page": 202
+    },
+    {
+      "name": "Keimlinge und Sprossen",
+      "page": 206
+    },
+    {
+      "name": "Fleischbrühe mit Probiotika",
+      "page": 210
+    },
+    {
+      "name": "Schlusswort",
+      "page": 216
+    },
+    {
+      "name": "Quellenverzeichnis",
+      "page": 218
+    }
+  ]
+}

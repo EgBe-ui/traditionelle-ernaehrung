@@ -1,0 +1,14 @@
+# PDF ist zu groß für GitHub
+*.pdf
+
+# macOS
+.DS_Store
+
+# Temporäre Dateien
+*.tmp
+
+# Nur E-Book Viewer - Rezepte-Präsentation ausschließen
+rezepte_images/
+rezepte-praesentation.html
+recipes*.json
+.claude/
