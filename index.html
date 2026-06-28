@@ -3,419 +3,635 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Traditionelle Ernährung - Frühlingsspezial 2023</title>
+    <title>Unsere Rezepte – Traditionelle Ernährung</title>
+    <meta name="description" content="Gemeinsame Rezeptsammlung – Traditionelle Ernährung, Frühlingsspezial 2023">
+    <meta property="og:title" content="Unsere Rezepte">
+    <meta property="og:description" content="Traditionelle Ernährung – Frühlingsspezial 2023">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg:        #0e0d0b;
+            --surface:   #1c1a16;
+            --surface2:  #252219;
+            --border:    rgba(255,245,220,0.07);
+            --text:      #f2ead8;
+            --muted:     #887a62;
+            --accent:    #c47c1a;
+            --accent-h:  #d98e28;
+            --radius:    14px;
         }
 
-        :root {
-            --bg-primary: #1a1a1a;
-            --bg-secondary: #242424;
-            --bg-tertiary: #333;
-            --text-primary: #ffffff;
-            --text-secondary: #999;
-            --accent: #0a84ff;
-            --accent-hover: #409cff;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         html, body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            height: 100%;
-            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100%;
         }
 
-        /* Main Container */
-        .app {
+        /* ── Header ── */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(14,13,11,0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 14px 24px;
             display: flex;
-            height: 100%;
+            align-items: center;
+            gap: 14px;
         }
 
-        /* Sidebar / TOC */
-        .sidebar {
-            width: 320px;
-            height: 100%;
-            background: var(--bg-secondary);
-            border-right: 1px solid var(--bg-tertiary);
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-            transition: transform 0.3s ease;
+        .logo {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            color: var(--text);
         }
+        .logo em { color: var(--accent); font-style: normal; }
 
-        .sidebar.hidden {
-            transform: translateX(-100%);
-            position: absolute;
-            z-index: 100;
-        }
-
-        .sidebar-header {
-            padding: 20px;
-            border-bottom: 1px solid var(--bg-tertiary);
-            flex-shrink: 0;
-        }
-
-        .sidebar-header h1 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .sidebar-header p {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-
-        .toc-list {
+        .search-wrap {
             flex: 1;
-            overflow-y: auto;
-            padding: 10px 0;
+            max-width: 380px;
+            position: relative;
+        }
+        .search-wrap svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            pointer-events: none;
+            flex-shrink: 0;
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 9px 16px 9px 38px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            color: var(--text);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color .2s;
+        }
+        .search-wrap input::placeholder { color: var(--muted); }
+        .search-wrap input:focus { border-color: var(--accent); }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            background: var(--accent);
+            border: none;
+            border-radius: 22px;
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .share-btn:hover { background: var(--accent-h); }
+
+        /* ── Category Nav ── */
+        .cat-nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .cat-nav::-webkit-scrollbar { display: none; }
+
+        .cat-tabs {
+            display: flex;
+            gap: 6px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px 24px;
         }
 
-        .toc-category {
-            padding: 12px 20px 6px;
-            font-size: 0.7rem;
+        .cat-tab {
+            padding: 7px 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all .18s;
+            white-space: nowrap;
+        }
+        .cat-tab:hover { background: var(--surface2); color: var(--text); }
+        .cat-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
             font-weight: 600;
+        }
+
+        /* ── Main ── */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 28px 24px 60px;
+        }
+
+        .stats {
+            margin-bottom: 20px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* ── Recipe Grid ── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        /* ── Recipe Card ── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .22s, box-shadow .22s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(0,0,0,.5);
+        }
+
+        .card-thumb {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
+            background: var(--surface2);
+        }
+
+        .card-body { padding: 13px 15px 15px; }
+
+        .card-cat {
+            font-size: 0.68rem;
+            font-weight: 700;
             color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: .6px;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .toc-item {
-            padding: 10px 20px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: background 0.2s;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .card-name {
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--text);
         }
 
-        .toc-item:hover {
-            background: var(--bg-tertiary);
+        .card-meta {
+            margin-top: 7px;
+            font-size: 0.73rem;
+            color: var(--muted);
         }
 
-        .toc-item.active {
-            background: var(--accent);
-            color: white;
+        /* ── Empty State ── */
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--muted);
+            font-size: 0.95rem;
         }
 
-        .toc-item .page-num {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            min-width: 30px;
-            text-align: right;
-        }
-
-        .toc-item.active .page-num {
-            color: rgba(255,255,255,0.7);
-        }
-
-        /* Main Content */
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        /* Page Viewer */
-        .page-viewer {
-            flex: 1;
+        /* ── Modal ── */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 100;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .28s;
+        }
+        .overlay.open { opacity: 1; pointer-events: all; }
+
+        .modal {
+            background: var(--surface);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            width: min(92vw, 860px);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
             overflow: hidden;
-            background: var(--bg-primary);
+            transform: scale(.96) translateY(12px);
+            transition: transform .28s;
+        }
+        .overlay.open .modal { transform: scale(1) translateY(0); }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+            flex-shrink: 0;
         }
 
-        .page-image {
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .modal-acts { display: flex; gap: 7px; }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .18s;
+            flex-shrink: 0;
+        }
+        .icon-btn:hover { background: var(--accent); border-color: var(--accent); }
+        .icon-btn.close:hover { background: #b03030; border-color: #b03030; }
+
+        .modal-viewer {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a0a09;
+            overflow: hidden;
+        }
+
+        .modal-img {
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            border-radius: 4px;
+            display: block;
         }
 
-        /* Bottom Navigation */
-        .bottom-nav {
+        .modal-foot {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 16px;
-            padding: 16px;
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--bg-tertiary);
+            gap: 14px;
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            flex-shrink: 0;
         }
 
         .nav-btn {
-            width: 44px;
-            height: 44px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--bg-tertiary);
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            color: var(--text-primary);
-            transition: all 0.2s;
+            transition: all .18s;
         }
-
-        .nav-btn:hover:not(:disabled) {
-            background: var(--accent);
-        }
-
-        .nav-btn:disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-        }
-
-        .nav-btn svg {
-            width: 20px;
-            height: 20px;
-        }
+        .nav-btn:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
+        .nav-btn:disabled { opacity: .3; cursor: not-allowed; }
 
         .page-info {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            min-width: 100px;
+            font-size: 0.82rem;
+            color: var(--muted);
+            min-width: 60px;
             text-align: center;
         }
 
-        .toc-toggle {
-            padding: 10px 16px;
-            background: var(--bg-tertiary);
-            border: none;
-            border-radius: 20px;
-            color: var(--text-primary);
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .toc-toggle:hover {
-            background: var(--accent);
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .sidebar {
-                position: absolute;
-                z-index: 100;
-                width: 280px;
-                box-shadow: 4px 0 20px rgba(0,0,0,0.3);
-            }
-
-            .sidebar.hidden {
-                transform: translateX(-100%);
-            }
-
-            .page-viewer {
-                padding: 10px;
-            }
-
-            .bottom-nav {
-                padding: 12px;
-                gap: 10px;
-            }
-
-            .nav-btn {
-                width: 40px;
-                height: 40px;
-            }
-        }
-
-        /* Keyboard shortcuts hint */
-        .shortcuts {
+        /* ── Toast ── */
+        .toast {
             position: fixed;
-            bottom: 80px;
-            right: 20px;
-            background: var(--bg-secondary);
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            opacity: 0;
-            transition: opacity 0.3s;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(70px);
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 11px 24px;
+            border-radius: 24px;
+            font-size: 0.84rem;
+            color: var(--text);
+            z-index: 200;
+            transition: transform .3s;
             pointer-events: none;
         }
+        .toast.show { transform: translateX(-50%) translateY(0); }
 
-        .shortcuts.visible {
-            opacity: 1;
-        }
-
-        .shortcuts kbd {
-            background: var(--bg-tertiary);
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-right: 4px;
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .header-inner { gap: 10px; padding: 12px 16px; }
+            .share-btn span { display: none; }
+            .search-wrap { max-width: none; }
+            .cat-tabs { padding: 8px 16px; }
+            .main { padding: 20px 16px 48px; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+            .modal { width: 95vw; max-height: 92vh; border-radius: 16px; }
         }
     </style>
 </head>
 <body>
-    <div class="app">
-        <!-- Sidebar / TOC -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <h1>Traditionelle Ernährung</h1>
-                <p>Frühlingsspezial 2023</p>
-            </div>
-            <div class="toc-list" id="tocList"></div>
-        </aside>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <div class="page-viewer">
-                <img id="pageImage" class="page-image" src="" alt="Seite">
-            </div>
+<!-- Header -->
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">Unsere <em>Rezepte</em></div>
+        <div class="search-wrap">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Rezept suchen …" autocomplete="off">
+        </div>
+        <button class="share-btn" id="shareBtn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/>
+                <polyline points="16 6 12 2 8 6"/>
+                <line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            <span>Teilen</span>
+        </button>
+    </div>
+</header>
 
-            <nav class="bottom-nav">
-                <button class="toc-toggle" id="tocToggle">Inhalt</button>
-                <button class="nav-btn" id="prevBtn">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+<!-- Category Nav -->
+<nav class="cat-nav">
+    <div class="cat-tabs" id="catTabs"></div>
+</nav>
+
+<!-- Main -->
+<main class="main">
+    <div class="stats" id="stats"></div>
+    <div class="grid" id="grid"></div>
+</main>
+
+<!-- Recipe Viewer Modal -->
+<div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-acts">
+                <button class="icon-btn" id="shareModal" title="Rezept-Link kopieren">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/>
+                        <polyline points="16 6 12 2 8 6"/>
+                        <line x1="12" y1="2" x2="12" y2="15"/>
                     </svg>
                 </button>
-                <span class="page-info" id="pageInfo">1 / 220</span>
-                <button class="nav-btn" id="nextBtn">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                <button class="icon-btn close" id="closeModal" title="Schließen" aria-label="Schließen">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                     </svg>
                 </button>
-            </nav>
-        </main>
+            </div>
+        </div>
+        <div class="modal-viewer">
+            <img id="modalImg" class="modal-img" src="" alt="">
+        </div>
+        <div class="modal-foot">
+            <button class="nav-btn" id="prevPage" aria-label="Vorherige Seite">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+            <span class="page-info" id="pageInfo"></span>
+            <button class="nav-btn" id="nextPage" aria-label="Nächste Seite">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </button>
+        </div>
     </div>
+</div>
 
-    <div class="shortcuts" id="shortcuts">
-        <kbd>←</kbd><kbd>→</kbd> Navigation &nbsp;|&nbsp; <kbd>T</kbd> Inhalt
-    </div>
+<!-- Toast -->
+<div class="toast" id="toast"></div>
 
-    <script>
-        const tocEntries = [{"name": "Einführung", "page": 7, "category": true}, {"name": "Die neue traditionelle Ernährung", "page": 9}, {"name": "Keine Zeit zum Kochen", "page": 12}, {"name": "Wie fange ich an?", "page": 14}, {"name": "Einkaufen im Frühjahr", "page": 20}, {"name": "Getreide und Backtipps", "page": 26, "category": true}, {"name": "Eine ausgeglichene Sicht auf Antinährstoffe", "page": 27}, {"name": "Mahlen und Quetschen", "page": 32}, {"name": "Getreidekunde", "page": 35}, {"name": "Lagerung und Plagegeister", "page": 43}, {"name": "Gut Ding braucht Weile", "page": 45}, {"name": "Backergebnisse optimieren", "page": 47}, {"name": "Brotfehler", "page": 49}, {"name": "Brote und Brötchen", "page": 55, "category": true}, {"name": "Toastbrot", "page": 56}, {"name": "Vollwertiges Weißbrot", "page": 58}, {"name": "Hafer-Dinkel-Brot", "page": 61}, {"name": "Buchweizen-Hirse-Brot", "page": 64}, {"name": "Kefir-Brötchen", "page": 66}, {"name": "Knäckebrot", "page": 69}, {"name": "Vollwertige Bagels", "page": 71}, {"name": "Partybrötchen", "page": 73}, {"name": "Backmalz", "page": 74}, {"name": "Milchprodukte", "page": 75, "category": true}, {"name": "Griechischer Joghurt", "page": 84}, {"name": "Crème Fraîche", "page": 86}, {"name": "Schwedenmilch", "page": 88}, {"name": "Schafmilch-Kefir", "page": 90}, {"name": "Dickmilch", "page": 92}, {"name": "Rohmilch-Frischkäse", "page": 95}, {"name": "Molke", "page": 97}, {"name": "Alltagsfrühstück", "page": 99, "category": true}, {"name": "Eierchino", "page": 107}, {"name": "Çilbir", "page": 108}, {"name": "Erdbeer-Joghurt", "page": 110}, {"name": "Brühen", "page": 111}, {"name": "Eierkuchen", "page": 112}, {"name": "Deftige Arme Ritter", "page": 113}, {"name": "7-Kräuter-Suppe", "page": 114}, {"name": "Bärlauch-Eier-Pfanne", "page": 115}, {"name": "Hafer-Porridge", "page": 116}, {"name": "Erdbeer-Molke-Lassi", "page": 118}, {"name": "Allerlei Fermente mit Spiegeleiern", "page": 119}, {"name": "Buchweizensuppe", "page": 120}, {"name": "Bratapfel-Omelett", "page": 122}, {"name": "Salami-Omelett", "page": 123}, {"name": "Sonntagsfrühstück", "page": 124, "category": true}, {"name": "Crunchy Granola", "page": 125}, {"name": "Zimtschnecken", "page": 127}, {"name": "Bärlauch-Waffeln", "page": 131}, {"name": "Karottenkuchen", "page": 133}, {"name": "Buchweizen-Pancakes", "page": 135}, {"name": "Grießbrei", "page": 137}, {"name": "Frischkornmüsli", "page": 139}, {"name": "Brotzeit", "page": 141, "category": true}, {"name": "Herz-Paté", "page": 146}, {"name": "Erdbeer-Carpaccio", "page": 148}, {"name": "Mett-Brötchen", "page": 149}, {"name": "Herz-Aufschnitt", "page": 150}, {"name": "Hühner-Sülze", "page": 152}, {"name": "Grüner Spargelsalat", "page": 154}, {"name": "Spargelcremesuppe", "page": 156}, {"name": "Spargel-Eiersalat", "page": 157}, {"name": "Erbsenaufstrich mit Brotchips", "page": 158}, {"name": "Bayerischer Obazda", "page": 160}, {"name": "Dorsch-Leberwurst", "page": 161}, {"name": "Fermentierte Zuckerschoten", "page": 162}, {"name": "Fermentierte Karottenlocken", "page": 164}, {"name": "Brotdosen To Go", "page": 166, "category": true}, {"name": "Ideen für Groß und Klein", "page": 167}, {"name": "Frühlingssuppe To Go", "page": 169}, {"name": "Hackbällchen mit Ketchup", "page": 170}, {"name": "Sandwich", "page": 171}, {"name": "Eierpfannkuchen-Röllchen", "page": 172}, {"name": "Feta-Brötchen", "page": 173}, {"name": "Bircher-Müsli", "page": 174}, {"name": "Haferkekse", "page": 175}, {"name": "Müsliriegel", "page": 177}, {"name": "Frühjahrsputz – Lebensmittel zum Entgiften", "page": 179, "category": true}, {"name": "Rohe Eier", "page": 186}, {"name": "GAPS-Shake", "page": 187}, {"name": "Wildkräuter", "page": 192}, {"name": "Bärlauch-Paste", "page": 202}, {"name": "Keimlinge und Sprossen", "page": 206}, {"name": "Fleischbrühe mit Probiotika", "page": 210}, {"name": "Schlusswort", "page": 216}, {"name": "Quellenverzeichnis", "page": 218}];
-        const totalPages = 220;
-        
-        let currentPage = 1;
-        let sidebarVisible = true;
+<script>
+(() => {
+    // ── State ──────────────────────────────────────────────
+    let recipes = [];
+    let cats = ['Alle'];
+    let activecat = 'Alle';
+    let query = '';
 
-        // Generate TOC
-        function generateTOC() {
-            const tocList = document.getElementById('tocList');
-            tocEntries.forEach(entry => {
-                if (entry.category) {
-                    const cat = document.createElement('div');
-                    cat.className = 'toc-category';
-                    cat.textContent = entry.name;
-                    cat.addEventListener('click', () => goToPage(entry.page));
-                    cat.style.cursor = 'pointer';
-                    tocList.appendChild(cat);
-                } else {
-                    const item = document.createElement('div');
-                    item.className = 'toc-item';
-                    item.dataset.page = entry.page;
-                    item.innerHTML = '<span>' + entry.name + '</span><span class="page-num">' + entry.page + '</span>';
-                    item.addEventListener('click', () => goToPage(entry.page));
-                    tocList.appendChild(item);
-                }
+    // Modal
+    let modalPages = [];
+    let modalIdx = 0;
+    let modalSlug = '';
+
+    // ── Helpers ────────────────────────────────────────────
+    const $ = id => document.getElementById(id);
+
+    function pageImg(n) {
+        return 'alle_seiten/seite_' + String(n).padStart(3, '0') + '.png';
+    }
+
+    function slugify(s) {
+        return s.toLowerCase()
+            .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+            .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    }
+
+    function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function share(url) {
+        if (navigator.share) {
+            navigator.share({ url, title: 'Rezept' }).catch(() => {});
+        } else {
+            navigator.clipboard.writeText(url).then(() => toast('Link kopiert!')).catch(() => toast(url));
+        }
+    }
+
+    // ── Build data from toc.json ───────────────────────────
+    function buildRecipes(data) {
+        const entries = data.entries;
+        const total = data.total_pages;
+        let curCat = '';
+
+        entries.forEach((e, i) => {
+            if (e.category) {
+                curCat = e.name;
+                if (!cats.includes(curCat)) cats.push(curCat);
+                return;
+            }
+
+            // end page = next entry's page - 1
+            let endPage = total;
+            for (let j = i + 1; j < entries.length; j++) {
+                if (entries[j].page > e.page) { endPage = entries[j].page - 1; break; }
+            }
+
+            recipes.push({
+                name: e.name,
+                cat: curCat,
+                start: e.page,
+                end: endPage,
+                slug: slugify(e.name),
+                thumb: pageImg(e.page),
             });
-        }
-
-        // Update page display
-        function updatePage() {
-            const img = document.getElementById('pageImage');
-            img.src = 'alle_seiten/seite_' + String(currentPage).padStart(3, '0') + '.png';
-            
-            document.getElementById('pageInfo').textContent = currentPage + ' / ' + totalPages;
-            
-            document.getElementById('prevBtn').disabled = currentPage <= 1;
-            document.getElementById('nextBtn').disabled = currentPage >= totalPages;
-
-            // Update active TOC item
-            document.querySelectorAll('.toc-item').forEach(item => {
-                const itemPage = parseInt(item.dataset.page);
-                // Find which TOC section this page belongs to
-                let isActive = false;
-                for (let i = tocEntries.length - 1; i >= 0; i--) {
-                    if (tocEntries[i].page <= currentPage) {
-                        isActive = (tocEntries[i].page === itemPage);
-                        break;
-                    }
-                }
-                item.classList.toggle('active', itemPage === currentPage);
-            });
-
-            // Scroll active item into view
-            const activeItem = document.querySelector('.toc-item.active');
-            if (activeItem) {
-                activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }
-
-        function goToPage(page) {
-            currentPage = Math.max(1, Math.min(page, totalPages));
-            updatePage();
-        }
-
-        function nextPage() {
-            if (currentPage < totalPages) {
-                currentPage++;
-                updatePage();
-            }
-        }
-
-        function prevPage() {
-            if (currentPage > 1) {
-                currentPage--;
-                updatePage();
-            }
-        }
-
-        function toggleSidebar() {
-            sidebarVisible = !sidebarVisible;
-            document.getElementById('sidebar').classList.toggle('hidden', !sidebarVisible);
-        }
-
-        // Event Listeners
-        document.getElementById('prevBtn').addEventListener('click', prevPage);
-        document.getElementById('nextBtn').addEventListener('click', nextPage);
-        document.getElementById('tocToggle').addEventListener('click', toggleSidebar);
-
-        // Keyboard navigation
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
-                e.preventDefault();
-                nextPage();
-            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                e.preventDefault();
-                prevPage();
-            } else if (e.key === 't' || e.key === 'T') {
-                e.preventDefault();
-                toggleSidebar();
-            } else if (e.key === 'Home') {
-                e.preventDefault();
-                goToPage(1);
-            } else if (e.key === 'End') {
-                e.preventDefault();
-                goToPage(totalPages);
-            }
         });
 
-        // Show shortcuts on first load
-        setTimeout(() => {
-            document.getElementById('shortcuts').classList.add('visible');
-            setTimeout(() => {
-                document.getElementById('shortcuts').classList.remove('visible');
-            }, 4000);
-        }, 1000);
+        renderCats();
+        renderGrid();
+        openFromHash();
+    }
 
-        // Initialize
-        generateTOC();
-        updatePage();
-    </script>
+    // ── Render ─────────────────────────────────────────────
+    function renderCats() {
+        const wrap = $('catTabs');
+        wrap.innerHTML = '';
+        cats.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = 'cat-tab' + (cat === activecat ? ' active' : '');
+            btn.textContent = cat;
+            btn.addEventListener('click', () => {
+                activecat = cat;
+                document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderGrid();
+            });
+            wrap.appendChild(btn);
+        });
+    }
+
+    function filtered() {
+        return recipes.filter(r =>
+            (activecat === 'Alle' || r.cat === activecat) &&
+            (!query || r.name.toLowerCase().includes(query.toLowerCase()))
+        );
+    }
+
+    function renderGrid() {
+        const list = filtered();
+        const grid = $('grid');
+        $('stats').textContent = list.length + ' Eintr' + (list.length === 1 ? 'ag' : 'äge');
+
+        if (!list.length) {
+            grid.innerHTML = '<div class="empty">Keine Einträge gefunden.</div>';
+            return;
+        }
+
+        grid.innerHTML = '';
+        list.forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML =
+                '<img class="card-thumb" src="' + r.thumb + '" alt="' + r.name + '" loading="lazy">' +
+                '<div class="card-body">' +
+                    '<div class="card-cat">' + r.cat + '</div>' +
+                    '<div class="card-name">' + r.name + '</div>' +
+                    '<div class="card-meta">Seite ' + r.start + '</div>' +
+                '</div>';
+            card.addEventListener('click', () => openRecipe(r));
+            grid.appendChild(card);
+        });
+    }
+
+    // ── Modal ──────────────────────────────────────────────
+    function openRecipe(r) {
+        modalSlug = r.slug;
+        modalPages = [];
+        for (let p = r.start; p <= r.end; p++) modalPages.push(p);
+        modalIdx = 0;
+
+        $('modalTitle').textContent = r.name;
+        updateModal();
+        $('overlay').classList.add('open');
+        history.replaceState(null, '', '#' + r.slug);
+    }
+
+    function closeModal() {
+        $('overlay').classList.remove('open');
+        history.replaceState(null, '', location.pathname + location.search);
+        modalSlug = '';
+    }
+
+    function updateModal() {
+        $('modalImg').src = pageImg(modalPages[modalIdx]);
+        $('pageInfo').textContent = (modalIdx + 1) + ' / ' + modalPages.length;
+        $('prevPage').disabled = modalIdx === 0;
+        $('nextPage').disabled = modalIdx === modalPages.length - 1;
+    }
+
+    $('prevPage').addEventListener('click', () => { if (modalIdx > 0) { modalIdx--; updateModal(); } });
+    $('nextPage').addEventListener('click', () => { if (modalIdx < modalPages.length - 1) { modalIdx++; updateModal(); } });
+    $('closeModal').addEventListener('click', closeModal);
+    $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeModal(); });
+
+    document.addEventListener('keydown', e => {
+        if (!$('overlay').classList.contains('open')) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowRight') $('nextPage').click();
+        if (e.key === 'ArrowLeft') $('prevPage').click();
+    });
+
+    // ── Share ──────────────────────────────────────────────
+    $('shareBtn').addEventListener('click', () => share(location.href));
+
+    $('shareModal').addEventListener('click', () => {
+        const url = location.origin + location.pathname + '#' + modalSlug;
+        share(url);
+    });
+
+    // ── Search ────────────────────────────────────────────
+    $('searchInput').addEventListener('input', e => { query = e.target.value; renderGrid(); });
+
+    // ── Deep-link via URL hash ────────────────────────────
+    function openFromHash() {
+        const slug = location.hash.slice(1);
+        if (!slug) return;
+        const r = recipes.find(x => x.slug === slug);
+        if (r) openRecipe(r);
+    }
+
+    // ── Load data ─────────────────────────────────────────
+    fetch('toc.json')
+        .then(r => r.json())
+        .then(buildRecipes)
+        .catch(() => {
+            $('grid').innerHTML = '<div class="empty">Konnte Daten nicht laden. Bitte lokal mit einem Server öffnen oder auf Netlify deployen.</div>';
+        });
+})();
+</script>
 </body>
 </html>

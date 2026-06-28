@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+
+# Serve all static assets
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/alle_seiten/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# SPA-style: redirect unknown paths to index (for shared links)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
